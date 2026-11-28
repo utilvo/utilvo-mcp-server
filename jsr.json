@@ -1,0 +1,15 @@
+{
+  "name": "@utilvo/mcp-server",
+  "version": "1.0.0",
+  "license": "MIT",
+  "exports": "./mod.ts",
+  "publish": {
+    "include": [
+      "mod.ts",
+      "src/core.mjs",
+      "src/index.d.ts",
+      "README.md",
+      "LICENSE"
+    ]
+  }
+}

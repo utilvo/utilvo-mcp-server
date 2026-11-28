@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.utilvo/mcp-server",
+  "title": "Utilvo Engineering, PDF/UA & Alpha Matting MCP Server",
+  "description": "Exact NIST SP 811 unit conversion, ISO 14289-1 PDF/UA inspection, and RGBA alpha halo unmixing.",
+  "version": "1.0.0",
+  "websiteUrl": "https://utilvo.com",
+  "repository": {
+    "url": "https://github.com/utilvo/utilvo-mcp-server",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://utilvo.com/api/mcp"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "name": "utilvo-mcp-server",
+  "mcpName": "com.utilvo/mcp-server",
+  "version": "1.0.0",
+  "description": "Official Model Context Protocol (MCP) server for Utilvo: exact NIST SP 811 scientific unit conversions, ISO 14289-1 (PDF/UA) header diagnostics, inverse Porter-Duff RGBA alpha matting, and zero-upload WebAssembly tool discovery.",
+  "type": "module",
+  "main": "./src/core.mjs",
+  "types": "./src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/core.mjs"
+    }
+  },
+  "bin": {
+    "utilvo-mcp-server": "./bin/utilvo-mcp-server.mjs"
+  },
+  "scripts": {
+    "start": "node ./bin/utilvo-mcp-server.mjs",
+    "start:http": "node ./bin/utilvo-mcp-server.mjs --http 3098",
+    "test": "node ./test/test.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mcp-server",
+    "nist-sp811",
+    "unit-converter",
+    "pdf-ua",
+    "iso-14289",
+    "alpha-matting",
+    "background-remover",
+    "utilvo"
+  ],
+  "homepage": "https://utilvo.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/utilvo/utilvo-mcp-server.git"
+  },
+  "bugs": {
+    "url": "https://github.com/utilvo/utilvo-mcp-server/issues"
+  },
+  "author": "Utilvo <info@utilvo.com> (https://utilvo.com)",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "mod.ts",
+    "server.json",
+    "README.md",
+    "LICENSE"
+  ]
+}

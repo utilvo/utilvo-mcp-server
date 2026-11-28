@@ -1,0 +1,21 @@
+name: Publish to JSR & Official MCP Registry
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  jsr:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run MCP unit & stdio test suite
+        run: node ./test/test.mjs
+      - uses: denoland/setup-deno@v2
+      - name: Publish @utilvo/mcp-server to JSR.io
+        run: deno publish --allow-dirty

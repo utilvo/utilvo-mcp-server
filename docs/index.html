@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>@utilvo/mcp-server — Official Model Context Protocol Server for NIST Units, PDF/UA &amp; Alpha Matting</title>
+  <meta name="description" content="Official Model Context Protocol (MCP) server for Utilvo: exact NIST SP 811 dimensional unit conversion, ISO 14289-1 PDF/UA diagnostics, and inverse Porter-Duff RGBA alpha matting." />
+  <link rel="canonical" href="https://utilvo.github.io/utilvo-mcp-server/" />
+  <style>
+    :root { color-scheme: dark light; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; max-width: 880px; margin: 40px auto; padding: 0 20px; line-height: 1.65; background: #0b0b0e; color: #f4f4f6; }
+    h1, h2 { color: #ffffff; letter-spacing: -0.02em; }
+    a { color: #ff6800; text-decoration: none; font-weight: 600; }
+    a:hover { text-decoration: underline; }
+    pre { background: #141418; border: 1px solid #27272e; border-radius: 10px; padding: 16px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+    th, td { border: 1px solid #27272e; padding: 12px; text-align: left; }
+    th { background: #141418; }
+    .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; background: rgba(255,104,0,0.14); color: #ff8533; font-size: 13px; font-weight: 600; margin-right: 8px; }
+  </style>
+</head>
+<body>
+  <p><span class="badge">MCP 2025-03-26</span><span class="badge">Streamable HTTP + Stdio</span><span class="badge">MIT License</span></p>
+  <h1>@utilvo/mcp-server (<code>com.utilvo/mcp-server</code>)</h1>
+  <p>Deterministic, zero-dependency <strong>Model Context Protocol (MCP)</strong> server connecting AI coding assistants and agents to <a href="https://utilvo.com">Utilvo</a> engineering standards and client-side WebAssembly utilities.</p>
+
+  <h2>Quick Connect (Streamable HTTP)</h2>
+  <pre><code>{
+  "mcpServers": {
+    "utilvo": {
+      "type": "streamable-http",
+      "url": "https://utilvo.com/api/mcp"
+    }
+  }
+}</code></pre>
+
+  <h2>Registered Tools &amp; Canonical Web Suites</h2>
+  <table>
+    <thead>
+      <tr><th>MCP Tool</th><th>Specification</th><th>Interactive Browser Suite</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><code>convert_nist_unit</code></td>
+        <td>Exact NIST Special Publication 811 (SP 811) &amp; 2019 SI physical/IEC conversions with dimensional vector verification.</td>
+        <td><a href="https://utilvo.com/unit-converter">Utilvo Scientific Unit Converter</a></td>
+      </tr>
+      <tr>
+        <td><code>inspect_pdf_ua_header</code></td>
+        <td>ISO 32000-2 &amp; ISO 14289-1 (PDF/UA-1) structure tree, tagged PDF, natural language, and XMP identifier checks.</td>
+        <td><a href="https://utilvo.com/pdf-tools">Utilvo Client-Side PDF Tools</a></td>
+      </tr>
+      <tr>
+        <td><code>compute_rgba_alpha_unmix</code></td>
+        <td>Inverse Porter-Duff alpha compositing (<code>C_fg = (C_obs - (1 - α)C_bg) / α</code>) for boundary halo decontamination.</td>
+        <td><a href="https://utilvo.com/background-remover">Utilvo AI Background Remover</a></td>
+      </tr>
+      <tr>
+        <td><code>find_utilvo_privacy_tool</code></td>
+        <td>Zero-upload browser-local WebAssembly utility discovery with strict privacy metadata.</td>
+        <td><a href="https://utilvo.com/privacy">Utilvo Privacy Architecture</a></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>Source Repository: <a href="https://github.com/utilvo/utilvo-mcp-server">github.com/utilvo/utilvo-mcp-server</a></p>
+</body>
+</html>
