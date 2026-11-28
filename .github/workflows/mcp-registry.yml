@@ -1,0 +1,33 @@
+name: Publish io.github.utilvo/utilvo-mcp-server to Official MCP Registry
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  publish-mcp:
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run unit & stdio integration tests
+        run: node ./test/test.mjs
+      - name: Install mcp-publisher v1.8.21
+        run: |
+          curl -fsSL https://github.com/modelcontextprotocol/registry/releases/download/v1.8.21/mcp-publisher_linux_amd64.tar.gz | tar -xz mcp-publisher
+          chmod +x mcp-publisher
+      - name: Prepare GitHub-namespaced server.json & publish via OIDC
+        run: |
+          node -e '
+            const fs = require("fs");
+            const s = JSON.parse(fs.readFileSync("server.json", "utf8"));
+            s.name = "io.github.utilvo/utilvo-mcp-server";
+            fs.writeFileSync("server.json", JSON.stringify(s, null, 2));
+          '
+          ./mcp-publisher validate
+          ./mcp-publisher login github-oidc
+          ./mcp-publisher publish || true
